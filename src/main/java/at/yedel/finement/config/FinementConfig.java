@@ -42,10 +42,6 @@ public class FinementConfig extends Config {
 		setupColorCodes();
 		addDependency("onlyEnableOnRealPlayers", "clientSideHurtAnimation");
 		addDependency("rotateSwordInThirdPerson", "clientSideAutoBlock");
-		addDependency("firstPersonFOV", "perspectiveDependantFOVs");
-		addDependency("secondPersonFOV", "perspectiveDependantFOVs");
-		addDependency("thirdPersonFOV", "perspectiveDependantFOVs");
-		addDependency("zerothPersonFOV", "perspectiveDependantFOVs");
 		addDependency("sdsrpChatMessage", "silentlyDeclineServerResourcePacks");
 		addDependency("damageTiltStrength", "damageTilt");
 		DontObfuscateText.configInitialized();
@@ -101,66 +97,6 @@ public class FinementConfig extends Config {
 	)
 	public OneConfigKeybind zerothPersonPerspectiveKeybind =
 		KeybindHelper.builder().key(InputConstants.KEY_O).action(() -> Minecraft.getMinecraft().gameSettings.thirdPersonView = -1).register();
-
-	@Switch(
-		title = "Perspective Dependant FOVs",
-		description = "Allows you to set specific FOVs for different perspectives.",
-		category = "Gameplay",
-		subcategory = "Perspective"
-	)
-	public boolean perspectiveDependantFOVs = false;
-
-	@Slider(
-		title = "First Person FOV",
-		category = "Gameplay",
-		subcategory = "Perspective",
-		min = 30F,
-		max = 110F
-	)
-	public float firstPersonFOV = Minecraft.getMinecraft().gameSettings.fovSetting;
-
-	@Slider(
-		title = "Second Person FOV",
-		category = "Gameplay",
-		subcategory = "Perspective",
-		min = 30F,
-		max = 110F
-	)
-	public float secondPersonFOV = Minecraft.getMinecraft().gameSettings.fovSetting;
-
-	@Slider(
-		title = "Third Person FOV",
-		category = "Gameplay",
-		subcategory = "Perspective",
-		min = 30F,
-		max = 110F
-	)
-	public float thirdPersonFOV = Minecraft.getMinecraft().gameSettings.fovSetting;
-
-	@Slider(
-		title = "Zeroth Person FOV",
-		category = "Gameplay",
-		subcategory = "Perspective",
-		min = 30F,
-		max = 110F
-	)
-	public float zerothPersonFOV = Minecraft.getMinecraft().gameSettings.fovSetting;
-
-	public float getFOVModifier(float originalFov) {
-		if (enabled && perspectiveDependantFOVs) {
-			switch (Minecraft.getMinecraft().gameSettings.thirdPersonView) {
-				case -1:
-					return zerothPersonFOV;
-				case 0:
-					return firstPersonFOV;
-				case 1:
-					return secondPersonFOV;
-				case 2:
-					return thirdPersonFOV;
-			}
-		}
-		return originalFov;
-	}
 
 	@Switch(
 		title = "Smooth Slot Hovering",
