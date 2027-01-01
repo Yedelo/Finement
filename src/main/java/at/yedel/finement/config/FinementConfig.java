@@ -3,15 +3,6 @@ package at.yedel.finement.config;
 
 
 import at.yedel.finement.mixins.AccessorFontRenderer;
-//? if v0 {
-/*import cc.polyfrost.oneconfig.config.Config;
-import cc.polyfrost.oneconfig.config.annotations.*;
-import cc.polyfrost.oneconfig.config.core.OneColor;
-import cc.polyfrost.oneconfig.config.core.OneKeyBind;
-import cc.polyfrost.oneconfig.config.data.InfoType;
-import cc.polyfrost.oneconfig.config.data.Mod;
-import cc.polyfrost.oneconfig.config.data.ModType;
-*///?} else {
 import org.polyfrost.compose.render.PolyColor;
 import org.polyfrost.oneconfig.api.config.v1.Config;
 import org.polyfrost.oneconfig.api.config.v1.annotations.*;
@@ -19,7 +10,6 @@ import org.polyfrost.oneconfig.api.ui.v1.keybind.KeybindHelper;
 import org.polyfrost.oneconfig.api.ui.v1.keybind.OneConfigKeybind;
 import org.polyfrost.oneconfig.internal.legacy.InputConstants;
 import org.polyfrost.oneconfig.utils.v1.dsl.ScreensKt;
-//?}
 import net.minecraft.client.Minecraft;
 import org.lwjgl.input.Keyboard;
 

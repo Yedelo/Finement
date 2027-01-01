@@ -5,19 +5,14 @@ package at.yedel.finement.mixins;
 import java.util.List;
 
 import at.yedel.finement.config.FinementConfig;
-//? if v0 {
- //import org.polyfrost.oneconfig.api.platform.v1.Platform;
-//?} else {
 import com.llamalad7.mixinextras.sugar.Local;
 import org.polyfrost.oneconfig.api.platform.v1.Platform;
-//?}
 import net.minecraft.client.gui.GuiScreen;
 import net.minecraft.item.ItemStack;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import org.spongepowered.asm.mixin.injection.callback.LocalCapture;
 
 
 

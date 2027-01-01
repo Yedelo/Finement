@@ -7,11 +7,7 @@ import java.util.Random;
 import at.yedel.finement.config.FinementConfig;
 import org.polyfrost.oneconfig.api.event.v1.events.PacketEvent;
 import org.polyfrost.oneconfig.api.event.v1.invoke.impl.Subscribe;
-//? if v0 {
- //import cc.polyfrost.oneconfig.libs.universal.UChat;
-//?} else {
 import org.polyfrost.oneconfig.api.platform.v1.Platform;
-//?}
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.play.client.C19PacketResourcePackStatus;
 import net.minecraft.network.play.client.C19PacketResourcePackStatus.Action;
