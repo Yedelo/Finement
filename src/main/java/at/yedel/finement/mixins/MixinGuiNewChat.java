@@ -3,12 +3,13 @@ package at.yedel.finement.mixins;
 
 
 import at.yedel.finement.config.FinementConfig;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.client.gui.GuiNewChat;
 import org.polyfrost.oneconfig.api.platform.v1.Platform;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
-import org.spongepowered.asm.mixin.injection.Redirect;
 
 import java.util.List;
 
@@ -22,14 +23,10 @@ public abstract class MixinGuiNewChat {
 		else return message;
 	}
 
-	@Redirect(
-		method = "clearChatMessages",
-		at = @At(value = "INVOKE", target = "Ljava/util/List;clear()V", ordinal = 2)
-	)
-	private void finement$keepChatHistory(List<String> sentMessages) {
-		if (FinementConfig.getInstance().enabled && FinementConfig.getInstance().keepChatHistoryOnChatClear) {
-			return;
-		}
-		sentMessages.clear();
-	}
+	@WrapOperation(method = "clearChatMessages", at = @At(value = "INVOKE", target = "Ljava/util/List;clear()V", ordinal = 2))
+	private void finement$keepChatHistory(List instance, Operation<Void> original) {
+        if (!(FinementConfig.getInstance().enabled && !FinementConfig.getInstance().keepChatHistoryOnChatClear)) {
+            original.call(instance);
+        }
+    }
 }

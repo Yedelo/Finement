@@ -21,9 +21,8 @@ public class ClientSideHurtAnimation {
 
 	public void doClientSideHurtAnimation(Entity target) {
 		if (!FinementConfig.getInstance().enabled || !FinementConfig.getInstance().clientSideHurtAnimation) return;
-		if (!(target instanceof EntityLivingBase)) return;
-		EntityLivingBase targetEntity = (EntityLivingBase) target;
-		if (FinementConfig.getInstance().onlyEnableOnRealPlayers && !isRealPlayer(targetEntity)) return;
+		if (!(target instanceof EntityLivingBase targetEntity)) return;
+        if (FinementConfig.getInstance().onlyEnableOnRealPlayers && !isRealPlayer(targetEntity)) return;
 		if (targetEntity.hurtTime <= 0) {
 			targetEntity.performHurtAnimation();
 		}

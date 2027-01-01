@@ -8,6 +8,7 @@ import at.yedel.finement.config.FinementConfig;
 //? if v0 {
  //import org.polyfrost.oneconfig.api.platform.v1.Platform;
 //?} else {
+import com.llamalad7.mixinextras.sugar.Local;
 import org.polyfrost.oneconfig.api.platform.v1.Platform;
 //?}
 import net.minecraft.client.gui.GuiScreen;
@@ -28,10 +29,9 @@ public abstract class MixinGuiScreen {
 			value = "INVOKE_ASSIGN",
 			target = "Lnet/minecraft/item/ItemStack;getTooltip(Lnet/minecraft/entity/player/EntityPlayer;Z)Ljava/util/List;"
 		),
-		locals = LocalCapture.CAPTURE_FAILSOFT,
 		cancellable = true
 	)
-	private void finement$dontRenderEmptyTooltip(ItemStack stack, int x, int y, CallbackInfo ci, List<String> list) {
+	private void finement$dontRenderEmptyTooltip(ItemStack stack, int x, int y, CallbackInfo ci, @Local List<String> list) {
 		if (FinementConfig.getInstance().enabled && FinementConfig.getInstance().dontRenderEmptyTooltips) {
 			if (list.stream().map((string) -> Platform.i18n().getUnformattedText(string)).allMatch(string -> string.trim().isEmpty())) {
 				ci.cancel();

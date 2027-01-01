@@ -12,7 +12,7 @@ import org.polyfrost.oneconfig.api.event.v1.EventManager;
 
 
 
-public class Finement /*? if ornithe {*/ implements ClientModInitializer /*?}*/ {
+public class Finement implements ClientModInitializer {
 	private void initialize() {
 		CommandManager.register(FinementCommand.getInstance());
 		EventManager.INSTANCE.register(SilentlyDeclineServerResourcePacks.getInstance());
