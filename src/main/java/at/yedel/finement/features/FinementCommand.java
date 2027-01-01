@@ -4,19 +4,9 @@ package at.yedel.finement.features;
 
 import at.yedel.finement.config.FinementConfig;
 import at.yedel.finement.launch.FinementConstants;
-//? if v0 {
-/*import cc.polyfrost.oneconfig.libs.universal.UChat;
-import cc.polyfrost.oneconfig.utils.commands.annotations.Command;
-import cc.polyfrost.oneconfig.utils.commands.annotations.Greedy;
-import cc.polyfrost.oneconfig.utils.commands.annotations.Main;
-import cc.polyfrost.oneconfig.utils.commands.annotations.SubCommand;
-import net.minecraft.client.Minecraft;
-import net.minecraft.event.HoverEvent;
-    *///?} else {
 import org.polyfrost.oneconfig.api.commands.v1.factories.annotated.Command;
 import org.polyfrost.oneconfig.api.commands.v1.factories.annotated.Handler;
 import org.polyfrost.oneconfig.api.platform.v1.Platform;
-//?}
 import net.minecraft.client.Minecraft;
 import net.minecraft.event.HoverEvent;
 import net.minecraft.util.ChatComponentText;
@@ -32,7 +22,6 @@ import static at.yedel.finement.launch.FinementConstants.FINEMARK;
 
 
 @Command(value = "finement", description = "Opens the Finement config.")
-//~command_bridge
 public class FinementCommand {
 	private static final FinementCommand INSTANCE = new FinementCommand();
 
@@ -61,8 +50,7 @@ public class FinementCommand {
 				)
 	        );
 
-	//~ if v1 '@Main' -> '@org.polyfrost.oneconfig.api.commands.v1.factories.annotated.Handler'
-	@org.polyfrost.oneconfig.api.commands.v1.factories.annotated.Handler
+	@Handler
 	private void main() {
 		FinementConfig.getInstance().open();
 	}
@@ -73,7 +61,7 @@ public class FinementCommand {
 	}
 
 	@Handler(description = "Sets the title of the game window.")
-	public void settitle(/*? if v0 {*/ /*@Greedy *//*?}*/ String title) {
+	public void settitle(String title) {
 		Display.setTitle(title);
 		Platform.compatibility().displayChatMessage(FINEMARK + " §eSet display title to \"§f" + title + "§e\"!");
 	}

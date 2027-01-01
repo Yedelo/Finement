@@ -5,12 +5,7 @@ package at.yedel.finement.features.modern;
 import at.yedel.finement.config.FinementConfig;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ServerData;
-//? if forge {
-/*import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
-import net.minecraftforge.fml.common.network.FMLNetworkEvent;
-*///?} else {
 import net.ornithemc.osl.networking.api.client.ClientConnectionEvents;
-//?}
 import org.lwjgl.opengl.Display;
 
 import java.util.Objects;
@@ -25,24 +20,9 @@ public class ChangeWindowTitle {
     }
 
     private ChangeWindowTitle() {
-        //? if ornithe {
-        
         ClientConnectionEvents.PLAY_READY.register((minecraft) -> onServerJoin());
         ClientConnectionEvents.DISCONNECT.register((minecraft) -> onServerDisconnect());
-        //?}
     }
-
-    //? if forge {
-    /*@SubscribeEvent
-    public void onForgeJoin(FMLNetworkEvent.ClientConnectedToServerEvent event) {
-        onServerJoin();
-    }
-
-    @SubscribeEvent
-    public void onForgeDisconnect(FMLNetworkEvent.ClientDisconnectionFromServerEvent event) {
-        onServerDisconnect();
-    }
-    *///?}
 
     public void onServerJoin() {
         Minecraft.getMinecraft().addScheduledTask(() -> {

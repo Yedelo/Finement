@@ -26,7 +26,6 @@ import org.lwjgl.input.Keyboard;
 
 
 
-//~ config_bridge
 public class FinementConfig extends Config {
 	private static final FinementConfig INSTANCE = new FinementConfig();
 
@@ -38,16 +37,7 @@ public class FinementConfig extends Config {
 	public final int[] customColorCodes = new int[32];
 
 	private FinementConfig() {
-		//? if v0 {
-		/*super(new Mod("Finement", ModType.UTIL_QOL, "/assets/finement/finement.png"), "finement.json", true, true);
-		initialize();
-		registerKeyBind(zerothPersonPerspectiveKeybind, () -> {
-			// it is a bit misleading
-			Minecraft.getMinecraft().gameSettings.thirdPersonView = -1;
-		});
-		*///?} else {
 		super("finement", "assets/finement/finement.png", "Finement", Category.QOL);
-		//?}
 
 		setupColorCodes();
 		addDependency("onlyEnableOnRealPlayers", "clientSideHurtAnimation");
@@ -62,19 +52,14 @@ public class FinementConfig extends Config {
 	}
 
 	public void open() {
-		//? if v0
-		//openGui();
-		//? else
 		ScreensKt.openUI(this);
 	}
 
-	//? if v1 {
 	@Switch(
 		title = "Enabled",
 		description = "Global toggle for the mod."
 	)
 	public boolean enabled = true;
-	//?}
 
 	@Switch(
 		title = "Client-Side Hurt Animation",
@@ -115,11 +100,7 @@ public class FinementConfig extends Config {
 		subcategory = "Perspective"
 	)
 	public OneConfigKeybind zerothPersonPerspectiveKeybind =
-	//? if v0 {
-		 //new OneConfigKeybind(Keyboard.KEY_O);
-	//?} else {
 		KeybindHelper.builder().key(InputConstants.KEY_O).action(() -> Minecraft.getMinecraft().gameSettings.thirdPersonView = -1).register();
-	//?}
 
 	@Switch(
 		title = "Perspective Dependant FOVs",
@@ -354,7 +335,6 @@ public class FinementConfig extends Config {
 
 	}
 
-	//~ if v1 ' = ' -> ' = 0x00FFFFFF & ' {
 	private void loadCustomColorCodes() {
 		customColorCodes[0] = 0x00FFFFFF & mainColor$0.getArgb();
 		customColorCodes[1] = 0x00FFFFFF & mainColor$1.getArgb();
@@ -391,17 +371,15 @@ public class FinementConfig extends Config {
 		
 		System.arraycopy(customColorCodes, 0, ((AccessorFontRenderer) Minecraft.getMinecraft().fontRendererObj).finement$getColorCodeArray(), 0, 32);
 	}
-	//~}
 
 	private static PolyColor randomColor() {
-		return new PolyColor(/*? if v1 {*/ 0xFF000000 | /*?}*/ (int) (Math.random() * 0xFFFFFF));
+		return new PolyColor(0xFF000000 | (int) (Math.random() * 0xFFFFFF));
 	}
 
 	@Switch(
 		title = "Color Code Toggle",
 		category = "Custom Color Codes",
 		subcategory = "General"
-		/*? if v0 {*//*, size = 2 *//*?}*/
 	)
 	public boolean colorCodeToggle = false;
 
@@ -447,7 +425,6 @@ public class FinementConfig extends Config {
 		if (colorCodeToggle) loadCustomColorCodes();
 	};
 
-	//~ if v1 'new OneColor(' -> 'new PolyColor(0xFF000000 | ' {
 	@Button(
 		title = "Reset Color Codes",
 		text = "Reset",
@@ -745,16 +722,10 @@ public class FinementConfig extends Config {
 		subcategory = "Colors"
 	)
 	private PolyColor shadowColor$f = new PolyColor(0xFF000000 | 4144959);
-	//~}
 
 	@Info(
-		//? if v0 {
-		/*text = "Finement is not responsible for any bans that occur because of this feature.",
-		type = InfoType.WARNING,
-		*///?} else {
 		title = "Warning",
 		description = "Finement is not responsible for any bans that occur because of this feature.",
-		//?}
 		category = "Advanced"
 	)
 	public static int empty$0 = 0;
