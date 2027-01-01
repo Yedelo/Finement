@@ -8,7 +8,6 @@
   "client": [
     "AccessorFontRenderer",
     "MixinEntityPlayerSP",
-    "MixinEntityRenderer",
     "MixinFontRenderer",
     "MixinGuiContainer",
     "MixinGuiNewChat",

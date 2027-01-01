@@ -43,7 +43,6 @@ public class FinementConfig extends Config {
 		addDependency("onlyEnableOnRealPlayers", "clientSideHurtAnimation");
 		addDependency("rotateSwordInThirdPerson", "clientSideAutoBlock");
 		addDependency("sdsrpChatMessage", "silentlyDeclineServerResourcePacks");
-		addDependency("damageTiltStrength", "damageTilt");
 		DontObfuscateText.configInitialized();
 	}
 
@@ -185,14 +184,6 @@ public class FinementConfig extends Config {
 		subcategory = "General"
 	)
 	public boolean changeWindowTitle = false;
-
-	@Switch(
-		title = "Damage Tilt (1.19.4+)",
-		description = "Allows you to customize how much your screen hurts when being damaged.",
-		category = "Modern Features",
-		subcategory = "General"
-	)
-	public boolean damageTilt = false;
 
 	@Slider(
 		title = "Damage Tilt Strength",
